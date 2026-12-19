@@ -7,7 +7,7 @@ const Web3 = require('web3');
 const HDWalletProvider = require('@truffle/hdwallet-provider');
 
 const PORT = 3000;
-const CSV_FILE = path.join(__dirname, 'oliveoil_data.csv');
+const CSV_FILE = path.join(__dirname, 'data', 'oliveoil_data.csv');
 const CONTRACT_ADDRESS = process.env.CONTRACT_ADDRESS || '0x865dd686CB31482366A24Fb12fe19D8527032036';
 
 // same order as the arguments of addNumber() in OliveOilContract.sol
@@ -26,10 +26,10 @@ if (!process.env.MNEMONIC || !process.env.INFURA_API_KEY) {
 
 const provider = new HDWalletProvider(process.env.MNEMONIC, `https://sepolia.infura.io/v3/${process.env.INFURA_API_KEY}`);
 const web3 = new Web3(provider);
-const contract = new web3.eth.Contract(require('./OliveOilContractABI.json'), CONTRACT_ADDRESS);
+const contract = new web3.eth.Contract(require('./contracts/OliveOilContractABI.json'), CONTRACT_ADDRESS);
 
 const app = express();
-app.use(express.static(__dirname));
+app.use(express.static(path.join(__dirname, 'public')));
 
 const samples = {};
 
@@ -89,7 +89,7 @@ async function uploadSamples() {
 }
 
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'index.html'));
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 app.get('/getData/:number', async (req, res) => {

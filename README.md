@@ -32,11 +32,11 @@ there are two actors. a certified laboratory, which writes the results of
 each sample, and the users (consumers, the state, traders), who only read
 them.
 
-1. the lab results are in `oliveoil_data.csv`, one row per sample.
+1. the lab results are in `data/oliveoil_data.csv`, one row per sample.
 2. on start, `server.js` reads the csv and writes every sample to the smart
-   contract (`OliveOilContract.sol`) on sepolia. solidity has no decimals,
+   contract (`contracts/OliveOilContract.sol`) on sepolia. solidity has no decimals,
    so every value is stored x1000 and divided back by 1000 when read.
-3. `index.html` asks for a sample number and shows either the quality
+3. `public/index.html` asks for a sample number and shows either the quality
    check or the full data, as it is read back from the chain.
 
 
@@ -69,13 +69,13 @@ sepolia test ETH, and an [infura](https://www.infura.io/) project id.
 `.env.example`)
 
 - open [remix](https://remix.ethereum.org/), create a file and paste
-  `OliveOilContract.sol` in it. the contract inside is called
+  `contracts/OliveOilContract.sol` in it. the contract inside is called
   `NumberChecker`.
 - compiler 0.8.0, optimization on, 200 runs. compile.
 - deploy & run, environment "Injected Provider - MetaMask", network
   sepolia. deploy, and keep the address.
 - if you change the contract, copy the new ABI into
-  `OliveOilContractABI.json`.
+  `contracts/OliveOilContractABI.json`.
 
 **2. settings**
 
@@ -94,12 +94,15 @@ then open http://localhost:3000 and try the numbers 1 to 5.
 
 ## files
 
-    OliveOilContract.sol       the smart contract
-    OliveOilContractABI.json   its ABI, used by the server
-    server.js                  reads the csv, writes to the chain, serves the page
-    oliveoil_data.csv          5 example samples
-    index.html, styles.css     the page
-    background-image.jpg       the page background
+    contracts/
+      OliveOilContract.sol       the smart contract
+      OliveOilContractABI.json   its ABI, used by the server
+    data/
+      oliveoil_data.csv          5 example samples
+    public/
+      index.html, styles.css     the page
+      background-image.jpg       the page background
+    server.js                    reads the csv, writes to the chain, serves public/
 
 
 ## limits of the demo
