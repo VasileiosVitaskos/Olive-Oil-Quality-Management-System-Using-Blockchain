@@ -1,0 +1,18 @@
+{
+  "name": "olive-oil-quality-blockchain",
+  "version": "1.0.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@truffle/hdwallet-provider": "^2.1.15",
+    "csv-parser": "^3.0.0",
+    "dotenv": "^16.4.5",
+    "ethers": "^6.11.1",
+    "express": "^4.18.2",
+    "multer": "^1.4.5-lts.1",
+    "web3": "^1.10.0"
+  }
+}
